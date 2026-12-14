@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafeShield 工安盾 • 跨文化友善平安卡</title>
+<style>
+  :root {
+    --sky: #38bdf8;
+    --sky-dark: #0284c7;
+    --sky-light: #e0f2fe;
+    --sun: #facc15;
+    --sun-light: #fef9c3;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif; }
+  body { background: #f0f9ff; color: var(--text); max-width: 480px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; padding-bottom: 76px; }
+  .header { background: linear-gradient(135deg, var(--sky-dark), var(--sky)); color: white; padding: 18px 16px 22px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; box-shadow: 0 4px 14px rgba(2,132,199,0.2); }
+  .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .shield-icon { width: 40px; height: 40px; background: var(--sun); color: #854d0e; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); flex-shrink: 0; }
+  .lang-switch { display: flex; background: rgba(255,255,255,0.22); border-radius: 20px; padding: 3px; flex-shrink: 0; }
+  .lang-btn { border: none; background: transparent; color: white; padding: 5px 10px; border-radius: 16px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .lang-btn.active { background: var(--sun); color: #713f12; }
+  .user-pill { margin-top: 12px; background: rgba(255,255,255,0.18); padding: 7px 12px; border-radius: 12px; font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; }
+  .container { padding: 16px; flex: 1; }
+  .card { background: white; border-radius: 18px; padding: 16px; margin-bottom: 14px; box-shadow: 0 3px 10px rgba(14,116,144,0.07); border: 1px solid #e0f2fe; }
+  .card-title { font-size: 15px; font-weight: 800; color: var(--sky-dark); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .blessing-box { background: linear-gradient(135deg, var(--sun-light), #fef08a); border: 2px dashed #eab308; border-radius: 16px; padding: 14px; text-align: center; }
+  .blessing-tag { display: inline-block; background: #ca8a04; color: white; font-size: 11px; font-weight: 700; padding: 3px 11px; border-radius: 12px; margin-bottom: 8px; }
+  .blessing-text { font-size: 14.5px; font-weight: 700; color: #713f12; line-height: 1.55; margin-bottom: 12px; }
+  .btn-draw { background: var(--sky-dark); color: white; border: none; padding: 9px 18px; border-radius: 20px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .sos-big { width: 100%; background: linear-gradient(135deg, #ef4444, #dc2626); color: white; border: none; border-radius: 16px; padding: 16px; font-size: 15.5px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(239,68,68,0.3); display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .quick-btn { background: var(--sky-light); border: 1px solid #bae6fd; border-radius: 14px; padding: 12px 10px; text-align: center; cursor: pointer; font-weight: 700; font-size: 12.5px; color: var(--sky-dark); }
+  .sop-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
+  .sop-tab { background: white; border: 1.5px solid #bae6fd; color: var(--sky-dark); padding: 6px 12px; border-radius: 20px; font-size: 12.5px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+  .sop-tab.active { background: var(--sky-dark); color: white; border-color: var(--sky-dark); }
+  .sop-item { margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed #e2e8f0; font-size: 13.5px; line-height: 1.55; }
+  .sop-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; background: var(--sun-light); color: #854d0e; margin-bottom: 4px; }
+  .info-highlight { background: #f0f9ff; border-left: 4px solid var(--sky-dark); padding: 10px 12px; border-radius: 8px; margin-top: 8px; font-size: 13px; line-height: 1.55; }
+  .prayer-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; text-align: center; }
+  .prayer-cell { background: #e0f2fe; border-radius: 10px; padding: 7px 4px; font-size: 11.5px; font-weight: 700; color: var(--sky-dark); }
+  .prayer-cell span { display: block; font-size: 11px; color: var(--text); margin-top: 2px; }
+  .nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: white; display: flex; border-top: 1px solid #e0f2fe; padding: 8px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 50; }
+  .nav-item { flex: 1; text-align: center; border: none; background: none; color: var(--muted); font-size: 11.5px; font-weight: 700; cursor: pointer; }
+  .nav-item.active { color: var(--sky-dark); }
+  .nav-icon { font-size: 18px; display: block; margin-bottom: 2px; }
+  .page { display: none; }
+  .page.active { display: block; }
+  .modal { position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+  .modal.open { display: flex; }
+  .modal-box { background: white; border-radius: 20px; padding: 20px; width: 100%; max-width: 400px; max-height: 90vh; overflow-y: auto; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--sky-dark); }
+  .field input, .field select { width: 100%; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 13.5px; }
+  .btn-save { width: 100%; background: var(--sky-dark); color: white; border: none; padding: 11px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+  .modal-lang { display: flex; justify-content: flex-end; gap: 4px; margin-bottom: 8px; }
+  .m-lang-btn { border: 1px solid #bae6fd; background: #f0f9ff; color: var(--sky-dark); padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .m-lang-btn.active { background: var(--sky-dark); color: white; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="brand">
+      <div class="shield-icon">護</div>
+      <div>
+        <div id="appTitle" style="font-weight:800;font-size:17px;">SafeShield 工安盾</div>
+        <div id="appSub" style="font-size:11.5px;opacity:0.9;">跨文化管理與友善平安卡</div>
+      </div>
+    </div>
+    <div class="lang-switch">
+      <button class="lang-btn active" id="btnZh" onclick="setLang('zh')">繁中</button>
+      <button class="lang-btn" id="btnTh" onclick="setLang('th')">ไทย</button>
+      <button class="lang-btn" id="btnId" onclick="setLang('id')">Indo</button>
+    </div>
+  </div>
+  <div class="user-pill" onclick="openProfileModal()">
+    <span id="headerUser">🪪 尚未填寫個人資料</span>
+    <span id="headerGroup" style="font-weight:700;white-space:nowrap;">NTUT 經管系第四組</span>
+  </div>
+</div>
+
+<div class="container">
+  <div id="page-home" class="page active">
+    <div class="card blessing-box">
+      <div class="blessing-tag" id="blessingNo">第 01 籤 • 每日平安祝福籤</div>
+      <div class="blessing-text" id="blessingText">「不同的信仰，相同的心願；願你異鄉求學工作一切平安順遂！」</div>
+      <button class="btn-draw" id="btnDraw" onclick="drawBlessing(false)">🎲 隨機抽取新的平安祝福籤</button>
+    </div>
+
+    <div class="card">
+      <button class="sos-big" onclick="navTo('sos')">🚨 <span id="sosBtnText">一鍵三語緊急求助 SOS</span></button>
+      <div class="grid-2">
+        <div class="quick-btn" onclick="navTo('sop'); setSop(0)">🕌 <span id="qPray">祈禱與 NTUT 祈禱室</span></div>
+        <div class="quick-btn" onclick="navTo('sop'); setSop(1)">🥗 <span id="qFood">清真 Halal 與飲食</span></div>
+        <div class="quick-btn" onclick="navTo('sop'); setSop(2)">🛡️ <span id="qFest">職安保險與 Arisan</span></div>
+        <div class="quick-btn" onclick="openProfileModal()">🪪 <span id="qEdit">編輯我的平安卡</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" id="homeMusholaTitle">🕌 台北科技大學 (NTUT) 穆斯林祈禱室位置</div>
+      <div class="info-highlight" id="homeMusholaDesc"></div>
+      <div class="prayer-grid">
+        <div class="prayer-cell">Subuh<span>05:10</span></div>
+        <div class="prayer-cell">Zhuhur<span>12:05</span></div>
+        <div class="prayer-cell">Ashar<span>15:15</span></div>
+        <div class="prayer-cell">Maghrib<span>17:20</span></div>
+        <div class="prayer-cell">Isya<span>18:35</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-sop" class="page">
+    <div class="sop-tabs">
+      <button class="sop-tab active" id="tabSop0" onclick="setSop(0)">🕌 祈禱與祈禱室</button>
+      <button class="sop-tab" id="tabSop1" onclick="setSop(1)">🥗 飲食 SOP</button>
+      <button class="sop-tab" id="tabSop2" onclick="setSop(2)">🛡️ 節日與互助</button>
+    </div>
+
+    <div id="sop-0" class="card sop-panel">
+      <div class="badge" id="sop0Badge">跨文化管理 SOP 1</div>
+      <div class="card-title" id="sop0Title">🕌 NTUT 校園與企業祈禱室 (Mushola) 指南</div>
+      <div class="sop-item" id="sop0Item1"></div>
+      <div class="sop-item" id="sop0Item2"></div>
+      <div class="sop-item" id="sop0Item3"></div>
+    </div>
+
+    <div id="sop-1" class="card sop-panel" style="display:none;">
+      <div class="badge" id="sop1Badge">跨文化管理 SOP 2</div>
+      <div class="card-title" id="sop1Title">🥗 員工餐廳飲食分流與禁忌標示</div>
+      <div class="sop-item" id="sop1Item1"></div>
+      <div class="sop-item" id="sop1Item2"></div>
+      <div class="sop-item" id="sop1Item3"></div>
+    </div>
+
+    <div id="sop-2" class="card sop-panel" style="display:none;">
+      <div class="badge" id="sop2Badge">跨文化管理 SOP 3</div>
+      <div class="card-title" id="sop2Title">🎉 宗教節日、職安保險與數位互助會</div>
+      <div class="sop-item" id="sop2Item1"></div>
+      <div class="sop-item" id="sop2Item2"></div>
+      <div class="sop-item" id="sop2Item3"></div>
+    </div>
+  </div>
+
+  <div id="page-sos" class="page">
+    <div class="card" style="border:2px solid #fca5a5;background:#fef2f2;">
+      <div class="card-title" style="color:#dc2626;" id="sosCardTitle">🚨 三語緊急求助卡（請出示給主管或醫護）</div>
+      <div class="sop-item"><b>🇹🇼 繁體中文：</b>我身體不適／發生意外，請協助聯繫校安中心或撥打 119！我有職安醫療保險。</div>
+      <div class="sop-item"><b>🇹🇭 ภาษาไทย：</b>ฉันรู้สึกไม่สบาย / เกิดอุบัติเหตุ กรุณาช่วยติดต่อศูนย์ความปลอดภัยหรือโทร 119!</div>
+      <div class="sop-item"><b>🇮🇩 Bahasa Indonesia：</b>Saya sakit / mengalami kecelakaan, tolong bantu hubungi keamanan kampus atau 119!</div>
+      <div style="background:white;padding:10px;border-radius:12px;margin-top:8px;font-size:13px;">
+        <b id="sosHolderLabel">持卡人資料：</b><br>
+        <span id="sosUserInfo">-</span>
+      </div>
+      <button class="sos-big" style="margin-top:12px;" onclick="triggerSosAlert()">📞 <span id="sosCallBtn">模擬撥打 119 / 校安專線</span></button>
+    </div>
+  </div>
+
+  <div id="page-profile" class="page">
+    <div class="card">
+      <div class="card-title" id="profTitle">🪪 我的數位平安卡資料</div>
+      <div class="sop-item"><b id="lblName">姓名與學號／工號：</b><span id="profName">-</span></div>
+      <div class="sop-item"><b id="lblCountry">國籍／文化背景：</b><span id="profCountry">-</span></div>
+      <div class="sop-item"><b id="lblDiet">飲食與宗教需求：</b><span id="profDiet">-</span></div>
+      <div class="sop-item"><b id="lblContact">緊急聯絡人：</b><span id="profContact">-</span></div>
+      <button class="btn-save" id="btnEditCard" onclick="openProfileModal()">✏️ 填寫／修改我的個人資料</button>
+    </div>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-item active" id="nav-home" onclick="navTo('home')"><span class="nav-icon">🏠</span><span id="navHomeTxt">首頁</span></button>
+  <button class="nav-item" id="nav-sop" onclick="navTo('sop')"><span class="nav-icon">📋</span><span id="navSopTxt">管理SOP</span></button>
+  <button class="nav-item" id="nav-sos" onclick="navTo('sos')"><span class="nav-icon">🆘</span><span id="navSosTxt">緊急SOS</span></button>
+  <button class="nav-item" id="nav-profile" onclick="navTo('profile')"><span class="nav-icon">👤</span><span id="navProfTxt">我的卡片</span></button>
+</div>
+
+<div class="modal" id="profileModal">
+  <div class="modal-box">
+    <div class="modal-lang">
+      <button class="m-lang-btn active" id="mBtnZh" onclick="setLang('zh')">繁中</button>
+      <button class="m-lang-btn" id="mBtnTh" onclick="setLang('th')">ไทย</button>
+      <button class="m-lang-btn" id="mBtnId" onclick="setLang('id')">Indo</button>
+    </div>
+    <h3 id="modalTitle" style="color:var(--sky-dark);margin-bottom:4px;font-size:17px;">👋 建立你的專屬 SafeShield 平安卡</h3>
+    <p id="modalSub" style="font-size:12px;color:var(--muted);margin-bottom:12px;">請輸入你的資料（僅儲存在你的手機瀏覽器中）：</p>
+    <div class="field">
+      <label id="fNameLbl">姓名與學號 / 工號</label>
+      <input type="text" id="inName" placeholder="例如：王小明 / 115570001">
+    </div>
+    <div class="field">
+      <label id="fCountryLbl">國籍 / 地區</label>
+      <select id="inCountry">
+        <option value="🇮🇩 印尼 Indonesia">🇮🇩 印尼 Indonesia</option>
+        <option value="🇹🇼 台灣 Taiwan">🇹🇼 台灣 Taiwan</option>
+        <option value="🇹🇭 泰國 Thailand">🇹🇭 泰國 Thailand</option>
+      </select>
+    </div>
+    <div class="field">
+      <label id="fDietLbl">飲食與宗教標示</label>
+      <select id="inDiet">
+        <option id="optHalal" value="清真 Halal（無豬肉、無酒精）">清真 Halal（無豬肉、無酒精）</option>
+        <option id="optNoBeef" value="不食牛 No Beef（民間信仰）">不食牛 No Beef（民間信仰）</option>
+        <option id="optVeg" value="宗教素食 Vegetarian">宗教素食 Vegetarian</option>
+        <option id="optNone" value="無特殊飲食禁忌 / No Restrictions">無特殊飲食禁忌 / No Restrictions</option>
+      </select>
+    </div>
+    <div class="field">
+      <label id="fContactLbl">緊急聯絡人與電話</label>
+      <input type="text" id="inContact" placeholder="例如：NTUT 校安中心 02-2771-2171">
+    </div>
+    <button class="btn-save" id="btnSaveModal" onclick="saveProfile()">✅ 儲存並啟用我的平安卡</button>
+  </div>
+</div>
+
+<script>
+const blessings = {
+  zh: [
+    "「不同的信仰，相同的心願；願你異鄉求學工作一切平安順遂！」",
+    "「心存善念與感恩，無論身在何處，平安永遠與你同行。」",
+    "「家人健康是最大的福氣，今天也要帶著笑容勇敢前進！」",
+    "「跨文化彼此尊重，讓每一份努力都成為通往幸福的橋樑。」",
+    "「風雨過後總有陽光，願你學業進步、工作順利、出入平安。」",
+    "「祈禱帶來內心平靜，堅定信念就能克服異鄉的所有挑戰。」",
+    "「注意工安與健康，照顧好自己，就是給遠方家人最好的禮物。」",
+    "「包容與理解讓世界更溫暖，祝你今天遇到滿滿的善意與好運！」",
+    "「每一次真誠的祈願都有力量，願你心想事成、萬事如意。」",
+    "「平安是最美的祝福，願台灣、泰國、印尼的朋友都幸福安康！」"
+  ],
+  th: [
+    "「ความเชื่อที่ต่างกัน แต่ความปรารถนาเดียวกัน ขอให้ปลอดภัยและราบรื่นในต่างแดน」",
+    "「จิตใจที่ดีและความกตัญญู จะนำพาความสงบสุขมาให้คุณเสมอ」",
+    "「สุขภาพของครอบครัวคือพรอันประเสริฐ ขอให้วันนี้เป็นวันที่สดใส」",
+    "「ความเคารพซึ่งกันและกันข้ามวัฒนธรรม สร้างสังคมที่อบอุ่นและปลอดภัย」",
+    "「ขอให้การเรียนและการทำงานราบรื่น เดินทางปลอดภัยทุกเส้นทาง」",
+    "「การสวดมนต์นำมาซึ่งความสงบใจ พร้อมก้าวผ่านทุกอุปสรรค」",
+    "「ดูแลสุขภาพและความปลอดภัยในการทำงาน เพื่อคนที่รักที่รออยู่」",
+    "「ขอให้วันนี้พบเจอแต่กัลยาณมิตรและความโชคดีตลอดทั้งวัน」",
+    "「ทุกคำอธิษฐานด้วยใจจริงมีพลัง ขอให้สมปรารถนาในทุกสิ่งที่ตั้งใจ」",
+    "「ความปลอดภัยคือพรที่ดีที่สุด ขอให้เพื่อนชาวไต้หวัน ไทย อินโดนีเซียมีความสุข」"
+  ],
+  id: [
+    "「Keyakinan berbeda, harapan yang sama; semoga studi dan kerjamu di perantauan selalu lancar dan selamat!」",
+    "「Hati yang tulus dan penuh syukur akan selalu membawa ketenangan di mana pun kamu berada.」",
+    "「Kesehatan keluarga adalah anugerah terbesar; teruslah melangkah dengan penuh semangat hari ini!」",
+    "「Saling menghormati lintas budaya menjadikan lingkungan kerja dan kampus lebih hangat dan aman.」",
+    "「Setelah hujan selalu ada pelangi; semoga studimu sukses, pekerjaan lancar, dan selalu selamat di jalan.」",
+    "「Doa menghadirkan ketenangan batin dan kekuatan untuk menghadapi setiap tantangan di negeri orang.」",
+    "「Utamakan keselamatan dan kesehatan kerja; menjaga dirimu adalah hadiah terbaik bagi keluarga di rumah.」",
+    "「Toleransi membuat dunia lebih indah; semoga hari ini kamu dikelilingi kebaikan dan keberuntungan!」",
+    "「Setiap doa yang tulus memiliki kekuatan; semoga semua harapan baikmu segera terwujud.」",
+    "「Keselamatan adalah doa terindah; semoga teman-teman Taiwan, Thailand, dan Indonesia selalu bahagia!」"
+  ]
+};
+
+const uiText = {
+  zh: {
+    title: "SafeShield 工安盾", sub: "跨文化管理與友善平安卡", group: "NTUT 經管系第四組",
+    unset: "🪪 尚未填寫個人資料（點擊填寫）",
+    draw: "🎲 隨機抽取新的平安祝福籤", sosBtn: "一鍵三語緊急求助 SOS",
+    qPray: "祈禱與 NTUT 祈禱室", qFood: "清真 Halal 與飲食", qFest: "職安保險與 Arisan", qEdit: "編輯我的平安卡",
+    homeMTitle: "🕌 台北科技大學 (NTUT) 穆斯林祈禱室位置",
+    homeMDesc: "<b>📍 校園祈禱室 (Mushola NTUT)：</b>位於 <b>第二教學大樓（二教三樓）及第三教學大樓（三教一樓）</b>，開放時間配合教學大樓（約 <b>08:00 – 21:10</b>），憑北科大學生證使用，設有淨身區 (Wudhu) 與禮拜毯；校外鄰近 <b>台北清真寺（新生南路二段62號）</b>。",
+    navHome: "首頁", navSop: "管理SOP", navSos: "緊急SOS", navProf: "我的卡片",
+    tab0: "🕌 祈禱與祈禱室", tab1: "🥗 飲食 SOP", tab2: "🛡️ 節日與互助",
+    s0b: "跨文化管理 SOP 1", s0t: "🕌 NTUT 校園與企業祈禱室 (Mushola) 指南",
+    s0i1: "<b>1. 北科大 (NTUT) 校內祈禱室位置：</b>設於 <b>第二教學大樓（二教三樓）與第三教學大樓（三教一樓）</b>，開放時間約 <b>08:00–21:10</b>（憑北科大學生證進入），備有乾淨禮拜毯 (Sajadah) 與淨身 (Wudhu) 設施。",
+    s0i2: "<b>2. 每日五次禮拜彈性排班：</b>企業與課堂尊重穆斯林每日五次禮拜（晨禮 Subuh、晌禮 Zhuhur、晡禮 Ashar、昏禮 Maghrib、宵禮 Isya），允許輪休 10–15 分鐘。",
+    s0i3: "<b>3. 佛教與民間信仰尊重：</b>尊重泰國朋友佩戴佛牌 (Phra Khruang) 與台灣朋友佩戴平安符，工作服設計保留安全收納內袋。",
+    s1b: "跨文化管理 SOP 2", s1t: "🥗 員工餐廳飲食分流與禁忌標示",
+    s1i1: "<b>1. 印尼／伊斯蘭清真 (Halal)：</b>嚴格標示無豬肉、無酒精餐點，提供獨立廚具與餐盤清洗區；北科大周邊及台北車站亦設有清真認證餐廳專區。",
+    s1i2: "<b>2. 台灣民間信仰禁忌：</b>明確標示「不食牛 (No Beef)」專區，尊重因信仰觀音、媽祖或感謝耕牛而不吃牛肉的習慣。",
+    s1i3: "<b>3. 泰國佛教與素食需求：</b>提供宗教素（五辛素／全素）與佛日齋戒餐盒選擇，提升員工與學生歸屬感。",
+    s2b: "跨文化管理 SOP 3", s2t: "🎉 宗教節日、職安保險與數位互助會",
+    s2i1: "<b>1. 重要節日彈性休假：</b>協調台灣農曆春節、泰國潑水節 (Songkran) 與印尼齋戒月／開齋節 (Idulfitri) 排班，齋戒月白天適度調整體力負荷。",
+    s2i2: "<b>2. 文化禮儀培訓（避免誤會）：</b>提醒主管與同事不可隨意觸摸泰國人頭部、遞物品避免單用左手，建立互相尊重的團隊文化。",
+    s2i3: "<b>3. 職安保險與數位互助會 (Arisan)：</b>透明查詢職災與學生團體保險狀態，並結合印尼傳統互助儲蓄文化 (Arisan) 提供急難支援。",
+    sosCard: "🚨 三語緊急求助卡（請出示給主管或醫護）", sosHolder: "持卡人資料：", sosCall: "模擬撥打 119 / 校安專線",
+    sosAlert: "🚨 已啟動三語緊急求助模式！請將此畫面出示給身旁主管、老師或 119 救護人員。",
+    profTitle: "🪪 我的數位平安卡資料", lName: "姓名與學號／工號：", lCountry: "國籍／文化背景：", lDiet: "飲食與宗教需求：", lContact: "緊急聯絡人：",
+    btnEdit: "✏️ 填寫／修改我的個人資料", mTitle: "👋 建立你的專屬 SafeShield 平安卡", mSub: "請輸入你的資料（僅儲存在你的手機瀏覽器中）：",
+    fName: "姓名與學號 / 工號", phName: "例如：王小明 / 115570001", fCountry: "國籍 / 地區", fDiet: "飲食與宗教標示",
+    optHalal: "清真 Halal（無豬肉、無酒精）", optNoBeef: "不食牛 No Beef（民間信仰）", optVeg: "宗教素食 Vegetarian", optNone: "無特殊飲食禁忌",
+    fContact: "緊急聯絡人與電話", phContact: "例如：NTUT 校安中心 02-2771-2171", btnSave: "✅ 儲存並啟用我的平安卡"
+  },
+  th: {
+    title: "SafeShield เกราะปลอดภัย", sub: "การจัดการข้ามวัฒนธรรมและความปลอดภัย", group: "NTUT บริหารธุรกิจ กลุ่ม 4",
+    unset: "🪪 ยังไม่ได้กรอกข้อมูลส่วนตัว (แตะเพื่อกรอก)",
+    draw: "🎲 สุ่มคำอวยพรความปลอดภัยใหม่", sosBtn: "ขอความช่วยเหลือฉุกเฉิน SOS 3 ภาษา",
+    qPray: "ห้องละหมาดใน NTUT", qFood: "SOP อาหารฮาลาล", qFest: "ประกันงานและ Arisan", qEdit: "แก้ไขบัตรของฉัน",
+    homeMTitle: "🕌 ตำแหน่งห้องละหมาดมุสลิมในมหาวิทยาลัย NTUT",
+    homeMDesc: "<b>📍 ห้องละหมาด (Mushola NTUT):</b> ตั้งอยู่ที่ <b>อาคารเรียน 2 (Second Academic Building ชั้น 3) และ อาคารเรียน 3 (Third Academic Building ชั้น 1)</b> เปิดตามเวลาอาคารเรียนประมาณ <b>08:00 – 21:10 น.</b> (แสดงบัตรนักศึกษา NTUT) ใกล้กับ <b>มัสยิดกลางไทเป (Taipei Grand Mosque)</b>",
+    navHome: "หน้าแรก", navSop: "จัดการ SOP", navSos: "ฉุกเฉิน SOS", navProf: "บัตรของฉัน",
+    tab0: "🕌 ห้องละหมาด NTUT", tab1: "🥗 SOP อาหาร", tab2: "🛡️ วันสำคัญและประกัน",
+    s0b: "การจัดการข้ามวัฒนธรรม SOP 1", s0t: "🕌 คู่มือห้องละหมาด (Mushola) ใน NTUT และสถานประกอบการ",
+    s0i1: "<b>1. ตำแหน่งห้องละหมาดใน NTUT:</b> ตั้งอยู่ที่ <b>อาคารเรียน 2 (ชั้น 3) และอาคารเรียน 3 (ชั้น 1)</b> เปิดเวลาประมาณ <b>08:00–21:10 น.</b> (ใช้บัตรนักศึกษา NTUT) พร้อมจุดล้างทำความสะอาด (Wudhu) และพรมละหมาด",
+    s0i2: "<b>2. ยืดหยุ่นเวลาละหมาด 5 เวลา:</b> อนุญาตให้พนักงาน/นักศึกษามุสลิมพัก 10–15 นาทีตามเวลาละหมาด (Subuh, Zhuhur, Ashar, Maghrib, Isya) โดยไม่กระทบงาน",
+    s0i3: "<b>3. เคารพการพกเครื่องราง:</b> เคารพชาวไทยที่ห้อยพระเครื่องและชาวไต้หวันที่พกเครื่องรางผิงอันฝู ออกแบบกระเป๋าเสื้อให้ปลอดภัย",
+    s1b: "การจัดการข้ามวัฒนธรรม SOP 2", s1t: "🥗 การแยกประเภทอาหารและป้ายข้อห้ามทางศาสนา",
+    s1i1: "<b>1. อาหารฮาลาล (Halal):</b> ติดป้ายชัดเจนว่าไม่มีหมูและแอลกอฮอล์ แยกภาชนะและจุดล้างเพื่อป้องกันการปนเปื้อน",
+    s1i2: "<b>2. งดเนื้อวัว (No Beef) ไต้หวัน:</b> แยกโซนอาหารไม่ใส่เนื้อวัวสำหรับผู้ที่นับถือเจ้าแม่กวนอิมหรือเจ้าแม่ทับทิม",
+    s1i3: "<b>3. อาหารมังสวิรัติและวันพระ:</b> จัดเตรียมอาหารเจ/มังสวิรัติสำหรับชาวพุทธไทยและไต้หวันในวันสำคัญทางศาสนา",
+    s2b: "การจัดการข้ามวัฒนธรรม SOP 3", s2t: "🎉 วันหยุดทางศาสนา ประกันความปลอดภัย และออมเงิน Arisan",
+    s2i1: "<b>1. วันหยุดเทศกาลสำคัญ:</b> จัดตารางงานช่วงตรุษจีน สงกรานต์ และเดือนรอมฎอน/วันอีฎิ้ลฟิตริอย่างเหมาะสม",
+    s2i2: "<b>2. อบรมมารยาทข้ามวัฒนธรรม:</b> แนะนำหัวหน้างานไม่จับศีรษะคนไทย และไม่ยื่นของด้วยมือซ้ายเพียงข้างเดียว",
+    s2i3: "<b>3. ประกันความปลอดภัยและออมเงินกลุ่ม (Arisan):</b> ตรวจสอบประกันอุบัติเหตุและระบบออมทรัพย์ช่วยเหลือฉุกเฉินสำหรับนักศึกษาต่างชาติและแรงงาน",
+    sosCard: "🚨 บัตรขอความช่วยเหลือ 3 ภาษา (แสดงให้หัวหน้าหรือแพทย์)", sosHolder: "ข้อมูลผู้ถือบัตร：", sosCall: "จำลองโทร 119 / ศูนย์ความปลอดภัย",
+    sosAlert: "🚨 เปิดโหมดฉุกเฉิน 3 ภาษาแล้ว! กรุณาแสดงหน้าจอนี้ให้หัวหน้างานหรือเจ้าหน้าที่ 119",
+    profTitle: "🪪 ข้อมูลบัตรความปลอดภัยดิจิทัลของฉัน", lName: "ชื่อและรหัสนักศึกษา/พนักงาน：", lCountry: "สัญชาติ：", lDiet: "ข้อกำหนดด้านอาหาร/ศาสนา：", lContact: "ผู้ติดต่อฉุกเฉิน：",
+    btnEdit: "✏️ กรอก / แก้ไขข้อมูลส่วนตัว", mTitle: "👋 สร้างบัตร SafeShield ของคุณเอง", mSub: "กรอกข้อมูลของคุณ (บันทึกในเบราว์เซอร์มือถือของคุณเท่านั้น):",
+    fName: "ชื่อและรหัสนักศึกษา / พนักงาน", phName: "เช่น สมชาย / 115570001", fCountry: "สัญชาติ / ภูมิภาค", fDiet: "อาหารและศาสนา",
+    optHalal: "ฮาลาล Halal (ไม่มีหมูและแอลกอฮอล์)", optNoBeef: "งดเนื้อวัว No Beef", optVeg: "มังสวิรัติ / อาหารเจ Vegetarian", optNone: "ไม่มีข้อจำกัดด้านอาหาร",
+    fContact: "ผู้ติดต่อฉุกเฉินและเบอร์โทร", phContact: "เช่น ศูนย์ความปลอดภัย NTUT 02-2771-2171", btnSave: "✅ บันทึกและเปิดใช้งานบัตร"
+  },
+  id: {
+    title: "SafeShield Perisai Aman", sub: "Kartu Manajemen Lintas Budaya & Keselamatan", group: "NTUT Manajemen Bisnis Kel. 4",
+    unset: "🪪 Data belum diisi (Ketuk untuk mengisi)",
+    draw: "🎲 Acak Kutipan Doa Keselamatan Baru", sosBtn: "Tombol Darurat SOS 3 Bahasa",
+    qPray: "Mushola di NTUT & Salat", qFood: "SOP Makanan Halal", qFest: "Asuransi K3 & Arisan", qEdit: "Edit Kartu Saya",
+    homeMTitle: "🕌 Lokasi Ruang Ibadah Muslim (Mushola) di NTUT",
+    homeMDesc: "<b>📍 Mushola Kampus NTUT:</b> Terletak di <b>Second Academic Building (二教 Lantai 3) dan Third Academic Building (三教 Lantai 1)</b> NTUT, buka mengikuti jam gedung sekitar <b>08:00 – 21:10</b> (tunjukkan kartu mahasiswa NTUT). Masjid terdekat di luar kampus: <b>Taipei Grand Mosque (台北清真寺, No. 62 Sec. 2 Xinsheng S. Rd)</b>.",
+    navHome: "Beranda", navSop: "SOP Kelola", navSos: "Darurat SOS", navProf: "Kartu Saya",
+    tab0: "🕌 Mushola NTUT", tab1: "🥗 SOP Makanan", tab2: "🛡️ Hari Raya & Arisan",
+    s0b: "Manajemen Lintas Budaya SOP 1", s0t: "🕌 Panduan Mushola Kampus NTUT & Ruang Ibadah Kerja",
+    s0i1: "<b>1. Lokasi Mushola di NTUT:</b> Tersedia di <b>Second Academic Building (二教 Lt. 3) & Third Academic Building (三教 Lt. 1)</b> NTUT, jam buka sekitar <b>08:00–21:10</b> (wajib kartu mahasiswa NTUT), lengkap dengan tempat wudu dan sajadah.",
+    s0i2: "<b>2. Jadwal Fleksibel Salat 5 Waktu:</b> Perusahaan dan kampus memberi izin istirahat bergilir 10–15 menit saat waktu Subuh, Zhuhur, Ashar, Maghrib, dan Isya tanpa mengganggu operasional.",
+    s0i3: "<b>3. Menghormati Simbol Iman:</b> Menghormati pekerja Thailand yang memakai Phra Khruang dan warga Taiwan yang membawa Ping'anfu dengan saku seragam yang aman.",
+    s1b: "Manajemen Lintas Budaya SOP 2", s1t: "🥗 Pemisahan Makanan & Label Pantangan di Kantin",
+    s1i1: "<b>1. Makanan Halal (Indonesia / Muslim):</b> Label jelas bebas babi dan alkohol, pemisahan alat masak dan tempat cuci piring, serta panduan restoran bersertifikat Halal di sekitar NTUT & Taipei Main Station.",
+    s1i2: "<b>2. Pantang Daging Sapi (Taiwan):</b> Menyediakan area khusus 'No Beef' bagi warga Taiwan yang berpantang sapi karena keyakinan Dewi Kwan Im / Mazu.",
+    s1i3: "<b>3. Vegetarian Religius (Buddha Thailand & Taiwan):</b> Menyediakan pilihan menu vegetarian saat hari raya keagamaan untuk meningkatkan kenyamanan kerja.",
+    s2b: "Manajemen Lintas Budaya SOP 3", s2t: "🎉 Penyesuaian Hari Raya, Asuransi K3 & Arisan Digital",
+    s2i1: "<b>1. Cuti & Jadwal Hari Besar:</b> Mengatur jadwal kerja saat Imlek (Taiwan), Songkran (Thailand), serta penyesuaian beban kerja saat puasa Ramadan dan libur Idulfitri.",
+    s2i2: "<b>2. Pelatihan Etika bagi Mandor/Atasan:</b> Mengedukasi atasan agar tidak menyentuh kepala pekerja Thailand dan tidak menyerahkan barang dengan tangan kiri.",
+    s2i3: "<b>3. Asuransi K3 & Arisan Digital:</b> Transparansi pengecekan asuransi kecelakaan kerja/mahasiswa serta tabungan gotong royong (Arisan) untuk dana darurat pekerja.",
+    sosCard: "🚨 Kartu Darurat 3 Bahasa (Tunjukkan ke Atasan / Medis)", sosHolder: "Data Pemegang Kartu:", sosCall: "Simulasi Panggil 119 / Keamanan Kampus",
+    sosAlert: "🚨 Mode Darurat 3 Bahasa Aktif! Tunjukkan layar ini kepada atasan, dosen, atau petugas medis 119.",
+    profTitle: "🪪 Data Kartu Keselamatan Digital Saya", lName: "Nama & NIM / ID Pekerja:", lCountry: "Kewarganegaraan:", lDiet: "Kebutuhan Makanan & Agama:", lContact: "Kontak Darurat:",
+    btnEdit: "✏️ Isi / Ubah Data Pribadi Saya", mTitle: "👋 Buat Kartu SafeShield Milikmu Sendiri", mSub: "Masukkan datamu (hanya tersimpan di browser HP kamu):",
+    fName: "Nama & NIM / ID Pekerja", phName: "Contoh: Budi Santoso / 115570001", fCountry: "Negara Asal", fDiet: "Label Makanan & Agama",
+    optHalal: "Halal (Tanpa Babi & Alkohol)", optNoBeef: "Pantang Sapi / No Beef", optVeg: "Vegetarian Religius", optNone: "Tidak Ada Pantangan Khusus",
+    fContact: "Nama & Nomor Kontak Darurat", phContact: "Contoh: Keamanan Kampus NTUT 02-2771-2171", btnSave: "✅ Simpan & Aktifkan Kartu Saya"
+  }
+};
+
+let curLang = 'zh';
+let lastIdx = -1;
+
+function setLang(lang) {
+  curLang = lang;
+  ['zh','th','id'].forEach(l => {
+    const cap = l.charAt(0).toUpperCase() + l.slice(1);
+    document.getElementById('btn' + cap).classList.toggle('active', l === lang);
+    document.getElementById('mBtn' + cap).classList.toggle('active', l === lang);
+  });
+  const t = uiText[lang];
+  document.getElementById('appTitle').innerText = t.title;
+  document.getElementById('appSub').innerText = t.sub;
+  document.getElementById('headerGroup').innerText = t.group;
+  document.getElementById('btnDraw').innerText = t.draw;
+  document.getElementById('sosBtnText').innerText = t.sosBtn;
+  document.getElementById('qPray').innerText = t.qPray;
+  document.getElementById('qFood').innerText = t.qFood;
+  document.getElementById('qFest').innerText = t.qFest;
+  document.getElementById('qEdit').innerText = t.qEdit;
+  document.getElementById('homeMusholaTitle').innerText = t.homeMTitle;
+  document.getElementById('homeMusholaDesc').innerHTML = t.homeMDesc;
+  document.getElementById('navHomeTxt').innerText = t.navHome;
+  document.getElementById('navSopTxt').innerText = t.navSop;
+  document.getElementById('navSosTxt').innerText = t.navSos;
+  document.getElementById('navProfTxt').innerText = t.navProf;
+  document.getElementById('tabSop0').innerText = t.tab0;
+  document.getElementById('tabSop1').innerText = t.tab1;
+  document.getElementById('tabSop2').innerText = t.tab2;
+  document.getElementById('sop0Badge').innerText = t.s0b;
+  document.getElementById('sop0Title').innerText = t.s0t;
+  document.getElementById('sop0Item1').innerHTML = t.s0i1;
+  document.getElementById('sop0Item2').innerHTML = t.s0i2;
+  document.getElementById('sop0Item3').innerHTML = t.s0i3;
+  document.getElementById('sop1Badge').innerText = t.s1b;
+  document.getElementById('sop1Title').innerText = t.s1t;
+  document.getElementById('sop1Item1').innerHTML = t.s1i1;
+  document.getElementById('sop1Item2').innerHTML = t.s1i2;
+  document.getElementById('sop1Item3').innerHTML = t.s1i3;
+  document.getElementById('sop2Badge').innerText = t.s2b;
+  document.getElementById('sop2Title').innerText = t.s2t;
+  document.getElementById('sop2Item1').innerHTML = t.s2i1;
+  document.getElementById('sop2Item2').innerHTML = t.s2i2;
+  document.getElementById('sop2Item3').innerHTML = t.s2i3;
+  document.getElementById('sosCardTitle').innerText = t.sosCard;
+  document.getElementById('sosHolderLabel').innerText = t.sosHolder;
+  document.getElementById('sosCallBtn').innerText = t.sosCall;
+  document.getElementById('profTitle').innerText = t.profTitle;
+  document.getElementById('lblName').innerText = t.lName;
+  document.getElementById('lblCountry').innerText = t.lCountry;
+  document.getElementById('lblDiet').innerText = t.lDiet;
+  document.getElementById('lblContact').innerText = t.lContact;
+  document.getElementById('btnEditCard').innerText = t.btnEdit;
+  document.getElementById('modalTitle').innerText = t.mTitle;
+  document.getElementById('modalSub').innerText = t.mSub;
+  document.getElementById('fNameLbl').innerText = t.fName;
+  document.getElementById('inName').placeholder = t.phName;
+  document.getElementById('fCountryLbl').innerText = t.fCountry;
+  document.getElementById('fDietLbl').innerText = t.fDiet;
+  document.getElementById('optHalal').innerText = t.optHalal;
+  document.getElementById('optNoBeef').innerText = t.optNoBeef;
+  document.getElementById('optVeg').innerText = t.optVeg;
+  document.getElementById('optNone').innerText = t.optNone;
+  document.getElementById('fContactLbl').innerText = t.fContact;
+  document.getElementById('inContact').placeholder = t.phContact;
+  document.getElementById('btnSaveModal').innerText = t.btnSave;
+  loadProfile(false);
+  drawBlessing(true);
+}
+
+function drawBlessing(keepSameIdx = false) {
+  const list = blessings[curLang];
+  let idx = lastIdx;
+  if (!keepSameIdx || idx < 0) {
+    do { idx = Math.floor(Math.random() * list.length); } while (idx === lastIdx);
+    lastIdx = idx;
+  }
+  const noStr = String(idx + 1).padStart(2, '0');
+  const tagMap = {
+    zh: `第 ${noStr} 籤 • 每日平安祝福籤`,
+    th: `เซียมซีที่ ${noStr} • คำอวยพรประจำวัน`,
+    id: `Doa No. ${noStr} • Pesan Keselamatan Harian`
+  };
+  document.getElementById('blessingNo').innerText = tagMap[curLang];
+  document.getElementById('blessingText').innerText = list[idx];
+}
+
+function triggerSosAlert() {
+  alert(uiText[curLang].sosAlert);
+}
+
+function navTo(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('nav-' + page).classList.add('active');
+}
+
+function setSop(idx) {
+  document.querySelectorAll('.sop-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+  document.querySelectorAll('.sop-panel').forEach((p, i) => p.style.display = (i === idx ? 'block' : 'none'));
+}
+
+function loadProfile(openIfEmpty = true) {
+  const saved = localStorage.getItem('safeshield_user_v3');
+  if (!saved) {
+    document.getElementById('headerUser').innerText = uiText[curLang].unset;
+    document.getElementById('profName').innerText = '-';
+    document.getElementById('profCountry').innerText = '-';
+    document.getElementById('profDiet').innerText = '-';
+    document.getElementById('profContact').innerText = '-';
+    document.getElementById('sosUserInfo').innerText = '-';
+    if (openIfEmpty) {
+      document.getElementById('profileModal').classList.add('open');
+    }
+    return;
+  }
+  const u = JSON.parse(saved);
+  document.getElementById('headerUser').innerText = `🪪 ${u.name}`;
+  document.getElementById('profName').innerText = u.name;
+  document.getElementById('profCountry').innerText = u.country;
+  document.getElementById('profDiet').innerText = u.diet;
+  document.getElementById('profContact').innerText = u.contact;
+  document.getElementById('sosUserInfo').innerText = `${u.name} | ${u.country} | ${u.diet}`;
+}
+
+function openProfileModal() {
+  const saved = JSON.parse(localStorage.getItem('safeshield_user_v3') || '{}');
+  document.getElementById('inName').value = saved.name || '';
+  if (saved.country) document.getElementById('inCountry').value = saved.country;
+  if (saved.diet) document.getElementById('inDiet').value = saved.diet;
+  document.getElementById('inContact').value = saved.contact || '';
+  document.getElementById('profileModal').classList.add('open');
+}
+
+function saveProfile() {
+  const nameVal = document.getElementById('inName').value.trim();
+  const contactVal = document.getElementById('inContact').value.trim();
+  const dietSelect = document.getElementById('inDiet');
+  const dietLabel = dietSelect.options[dietSelect.selectedIndex].text;
+  const u = {
+    name: nameVal || (curLang === 'id' ? 'Pengguna SafeShield' : (curLang === 'th' ? 'ผู้ใช้งาน SafeShield' : 'SafeShield 使用者')),
+    country: document.getElementById('inCountry').value,
+    diet: dietLabel,
+    contact: contactVal || '119 / NTUT 02-2771-2171'
+  };
+  localStorage.setItem('safeshield_user_v3', JSON.stringify(u));
+  document.getElementById('profileModal').classList.remove('open');
+  loadProfile(false);
+}
+
+window.onload = function() {
+  setLang('zh');
+  loadProfile(true);
+};
+</script>
+</body>
+</html>
